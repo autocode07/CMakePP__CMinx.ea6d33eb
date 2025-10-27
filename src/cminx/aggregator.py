@@ -258,14 +258,7 @@ class DocumentationAggregator(CMakeListener):
         for i in range(0, len(params)):
             param = params[i]
             if param.upper() == "NAME":
-                try:
-                    name = params[i + 1]
-                except IndexError:
-                    pretty_text = docstring
-                    pretty_text += f"\n{ctx.getText()}"
-
-                    self.logger.error(f"ct_add_section() called with incorrect parameters: {params}\n\n{pretty_text}")
-                    return
+                pass
 
             if param.upper() == "EXPECTFAIL":
                 expect_fail = True
