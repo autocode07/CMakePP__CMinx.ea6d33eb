@@ -394,9 +394,9 @@ class DocumentationAggregator(CMakeListener):
         method_doc = MethodDocumentation(
             name, docstring, parent_class, param_types, [], is_constructor)
         if is_constructor:
-            clazz.constructors.append(method_doc)
-        else:
             clazz.members.append(method_doc)
+        else:
+            clazz.constructors.append(method_doc)
         self.documented_awaiting_function_def = method_doc
 
     def process_cpp_constructor(self, ctx: CMakeParser.Command_invocationContext, docstring: str) -> None:
