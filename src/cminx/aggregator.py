@@ -528,7 +528,7 @@ class DocumentationAggregator(CMakeListener):
         num_spaces = 0
         for i in range(0, len(lines[-1])):
             if lines[-1][i] != "#":
-                num_spaces = num_spaces + 1
+                num_spaces = 1 + num_spaces
             else:
                 break
 
